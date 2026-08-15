@@ -1,0 +1,294 @@
+html, body {
+    height: 100%;
+    margin: 0;
+}
+
+body {
+    width: 100%;
+    margin: 0;
+    font-family: sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 24px;
+    background: #000;
+}
+
+/* ---- the phone-shaped app in the middle ---- */
+.app-frame {
+    position: relative;
+    width: 100%;
+    max-width: 460px;
+    height: 100vh;
+    max-height: 940px;
+    overflow: hidden;
+    border-radius: 24px;
+    box-shadow: 0 0 0 8px #1c1c1c, 0 20px 60px rgba(0,0,0,0.6);
+}
+
+.top {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    padding: 14px 0;
+    background-color: black;
+    width: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 10;
+    font-weight: 600;
+}
+.active {
+    color: aliceblue;
+    opacity: 1;
+    display: flex;
+}
+.follow {
+    display:flex;
+    color: aliceblue;
+}
+
+.fyp{
+    width: 100%;
+    height: 100%;         /* now resolves against html/body's real height */
+    overflow-y: scroll;
+    scroll-snap-type: y mandatory;
+    scrollbar-width: none;
+}
+.fyp::-webkit-scrollbar {
+    display: none;
+}
+
+.pidio {
+    position: relative;
+    width: 100%;
+    height: 100%;          /* each slide takes the FULL screen, one at a time */
+    scroll-snap-align: start;
+    scroll-snap-stop: always; /* stops one video at a time, no skipping past */
+    display: flex;
+    align-items: flex-end;
+    background: #111;
+    overflow: hidden;
+}
+
+.interaksi {
+    position: absolute;
+    right: 10px;
+    bottom: 90px;
+    z-index: 2;
+}
+
+.interaksi button {
+    background: none;
+    border: none;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    font-size: 26px;
+    cursor: pointer;
+}
+
+.interaksi .jumlah {
+    font-size: 12px;
+    font-weight: 600;
+}  
+
+.judul {
+    position:absolute;
+    bottom:20px;
+    left: 16px;
+    z-index: 2;
+    color: #fff;
+}
+
+.sound-toggle {
+    position: absolute;
+    top: 60px;
+    right: 14px;
+    z-index: 20;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(0, 0, 0, 0.5);
+    color: #fff;
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+.video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;   /* fills the screen; crops if the clip isn't 9:16 */
+}
+.video.no-crop {
+    object-fit: contain; /* shows the whole clip, letterboxed instead of cropped */
+    background: #000;
+}
+
+@media (max-width: 500px) {
+    body {
+        max-width: 100%;
+    }
+}
+
+/* ==================== FAKE SIDEBARS ==================== */
+.sidebar {
+    color: #e6e6e6;
+    height: 100vh;
+    max-height: 940px;
+    width: 220px;
+    flex-shrink: 0;
+    padding: 24px 16px;
+    box-sizing: border-box;
+    overflow-y: auto;
+    scrollbar-width: none;
+}
+.sidebar::-webkit-scrollbar {
+    display: none;
+}
+
+/* ---- left nav ---- */
+.sidebar-left .logo {
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    margin-bottom: 28px;
+    background: linear-gradient(90deg, #2cf7fe, #25f4ee);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.nav-links {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-bottom: 20px;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 10px 10px;
+    border-radius: 8px;
+    color: #e6e6e6;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.nav-item i {
+    width: 20px;
+    text-align: center;
+    font-size: 18px;
+}
+
+.nav-item:hover {
+    background: #1a1a1a;
+}
+
+.active-nav {
+    color: #fff;
+}
+
+.upload-btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px;
+    margin: 8px 0 20px;
+    border-radius: 8px;
+    border: 1px solid #333;
+    background: #111;
+    color: #fff;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.upload-btn:hover {
+    background: #1a1a1a;
+}
+
+/* ---- right "suggested accounts" panel ---- */
+.suggested-heading {
+    font-size: 13px;
+    font-weight: 700;
+    color: #a8a8a8;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin: 8px 0 14px;
+}
+
+.suggested-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.mini-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    background: linear-gradient(135deg, #2cfee5, #25f4ee);
+}
+
+.suggested-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+    overflow: hidden;
+}
+
+.suggested-text strong {
+    font-size: 13px;
+}
+
+.suggested-text span {
+    font-size: 12px;
+    color: #a8a8a8;
+}
+
+.follow-btn {
+    margin-left: auto;
+    padding: 5px 12px;
+    border-radius: 6px;
+    border: 1px solid #333;
+    background: transparent;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.follow-btn:hover {
+    background: #1a1a1a;
+}
+
+.footer-links {
+    font-size: 11px;
+    color: #6b6b6b;
+    line-height: 1.7;
+    margin-top: 20px;
+}
+
+/* hide the fake sidebars once the screen can't fit them + the phone nicely */
+@media (max-width: 1100px) {
+    .sidebar {
+        display: none;
+    }
+}
